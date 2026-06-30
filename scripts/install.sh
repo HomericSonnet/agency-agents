@@ -136,8 +136,7 @@ ALL_TOOLS=(claude-code copilot antigravity gemini-cli opencode openclaw cursor a
 # same set as AGENT_DIRS in convert.sh / lint-agents.sh, which exclude strategy
 # entirely — see divisions.json (the source of truth) and scripts/check-divisions.sh.
 AGENT_DIRS=(
-  academic design engineering finance game-development gis marketing paid-media product project-management
-  sales security spatial-computing specialized strategy support testing
+  engineering security testing
 )
 
 # ---------------------------------------------------------------------------
@@ -145,8 +144,7 @@ AGENT_DIRS=(
 # ---------------------------------------------------------------------------
 # Selectable divisions = AGENT_DIRS minus strategy/ (NEXUS docs, not agents).
 ALL_DIVISIONS=(
-  academic design engineering finance game-development gis marketing paid-media
-  product project-management sales security spatial-computing specialized support testing
+  engineering security testing
 )
 
 FILTER_DIVISIONS=()      # --division
@@ -433,11 +431,10 @@ TEAM_SEL=()      # 1/0 per ALL_DIVISIONS
 division_emoji() {
   if ! supports_unicode; then printf '*'; return; fi
   case "$1" in
-    academic) printf '📚';; design) printf '🎨';; engineering) printf '💻';;
-    finance) printf '💵';; game-development) printf '🎮';; gis) printf '🌍';; marketing) printf '📢';;
-    paid-media) printf '💰';; product) printf '📊';; project-management) printf '🎬';;
-    sales) printf '💼';; security) printf '🔒';; spatial-computing) printf '🥽';;
-    specialized) printf '🎯';; support) printf '🛟';; testing) printf '🧪';; *) printf '•';;
+    engineering) printf '💻';;
+    security) printf '🔒';;
+    testing) printf '🧪';;
+    *) printf '•';;
   esac
 }
 
@@ -853,7 +850,7 @@ install_aider() {
   fi
   install_file "$src" "$dest"
   ok "Aider: installed -> $dest"
-  $SELECTION_ACTIVE && warn "Aider: single-file format — team/agent filtering N/A (installs the full roster)."
+  $SELECTION_ACTIVE && warn "Aider: single-file format - team/agent filtering N/A (installs the curated roster)."
   warn "Aider: project-scoped. Run from your project root to install there."
 }
 
@@ -867,7 +864,7 @@ install_windsurf() {
   fi
   install_file "$src" "$dest"
   ok "Windsurf: installed -> $dest"
-  $SELECTION_ACTIVE && warn "Windsurf: single-file format — team/agent filtering N/A (installs the full roster)."
+  $SELECTION_ACTIVE && warn "Windsurf: single-file format - team/agent filtering N/A (installs the curated roster)."
   warn "Windsurf: project-scoped. Run from your project root to install there."
 }
 
@@ -1053,7 +1050,7 @@ PY
   ok "Hermes: lazy-router plugin ($count agents on disk) -> $dest"
   warn "Hermes: restart sessions/gateway so the new plugin toolset is discovered."
   if $SELECTION_ACTIVE; then
-    warn "Hermes: selection flags ignored; router keeps the full roster on disk and loads agents lazily."
+    warn "Hermes: selection flags ignored; router keeps the curated roster on disk and loads agents lazily."
   fi
 }
 

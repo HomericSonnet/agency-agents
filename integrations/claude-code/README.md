@@ -1,31 +1,23 @@
 # Claude Code Integration
 
-The Agency was built for Claude Code. No conversion needed — agents work
-natively with the existing `.md` + YAML frontmatter format.
+No conversion is needed. The retained agents already use Markdown files with
+YAML frontmatter.
 
 ## Install
 
 ```bash
-# Copy all agents to your Claude Code agents directory
 ./scripts/install.sh --tool claude-code
-
-# Or manually copy a category
-cp engineering/*.md ~/.claude/agents/
 ```
 
-## Activate an Agent
+Install only one division:
 
-In any Claude Code session, reference an agent by name:
-
-```
-Activate Frontend Developer and help me build a React component.
+```bash
+./scripts/install.sh --tool claude-code --division engineering
 ```
 
-```
-Use the Reality Checker agent to verify this feature is production-ready.
-```
+## Activate An Agent
 
-## Agent Directory
-
-Agents are organized into divisions. See the [main README](../../README.md) for
-the full Agency roster.
+```text
+Use the Minimal Change Engineer agent for this bug fix.
+Use the Reality Checker agent to verify this feature with evidence.
+```
